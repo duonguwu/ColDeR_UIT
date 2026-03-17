@@ -1,0 +1,13 @@
+.ipynb_checkpoints/*
+src/notebooks/.ipynb_checkpoints/*
+.env
+src/notebooks/datasets/*
+src/datasets/*
+src/notebooks/DocRED/*
+src/notebooks/hf/*
+*.pkl
+src/notebooks/mohsenfayyaz.code-workspace
+src/notebooks/figs/*
+src/notebooks/Rebuttal/downloads/*
+src/notebooks/Rebuttal/experiments/*
+DecompX
