@@ -9,67 +9,70 @@
 ## 1. Cấu trúc thư mục tổng thể
 
 ```
-ColDeR/
-├── .env_sample                  # Mẫu file cấu hình (HF_TOKEN, HF_HOME, CUDA)
-├── .gitignore
-├── Benchmark_Eval.ipynb         # ★ Notebook benchmark chính – dùng để eval model bất kỳ
-├── DecompX/                     # Thư mục rỗng (cần clone riêng)
-├── README.md                    # Readme gốc, mô tả dataset subsets + leaderboard
-├── requirements.txt             # Dependencies (164 packages)
+paper ragrag/                    # Root repo (ColDeR_UIT)
+├── README.md                    # Giới thiệu project
+├── Documents/                   # Tài liệu phân tích
+│   ├── Paper_Summary_ColDeR.md  # Tóm tắt paper
+│   ├── ColDeR_SourceCode.md     # Tổng quan source code (file này)
+│   └── QA_Reproduce.md          # Q&A hướng dẫn reproduce
 │
-└── src/
-    ├── beir_save_results.py     # Script chính: chạy retriever & lưu kết quả
-    ├── beir_save_results.sh     # Shell script gọi beir_save_results.py cho nhiều model
-    ├── beir_save_results2.sh    # Tương tự, set khác (NQ dataset)
-    ├── save_decompx.py          # Script chạy DecompX analysis
-    ├── save_decompx.sh/2.sh/3.sh # Shell scripts cho DecompX
-    │
-    └── notebooks/
-        ├── dataset/             # ★ DATA: 7 file JSONL, mỗi file 250 samples
-        ├── entity_name_variations/  # Data về các biến thể tên entity
-        ├── results/             # Kết quả pre-computed (JSON) cho từng bias
-        ├── Rebuttal/            # Notebook + data cho peer review
-        │
-        ├── Re_DocRED_to_Queries.ipynb    # ★ Tạo queries từ Re-DocRED
-        ├── Repalced_ReDocRED.ipynb       # ★ Tạo document pairs (D1/D2) cho thí nghiệm
-        ├── Analysis.ipynb                # ★ Phân tích tổng hợp chính
-        ├── Analysis_Tail.ipynb           # Answer Importance analysis
-        ├── Analysis_Tail_Foil.ipynb      # Foil vs Evidence analysis
-        ├── Analysis_Tail_Single.ipynb    # Single tail analysis
-        ├── Analysis_Brevity.ipynb        # Brevity Bias analysis
-        ├── Analysis_Position.ipynb       # Position Bias analysis
-        ├── Analysis_Literal_Bias.ipynb   # Literal Bias analysis
-        ├── Analysis_Repetition.ipynb     # Repetition Bias analysis
-        ├── Analysis_Hard_Negatives.ipynb # Hard negatives analysis
-        ├── Analysis_Radar_Plot.ipynb     # Tạo radar plot tổng hợp
-        ├── Analysis_Numbers.ipynb        # Phân tích bias liên quan đến số
-        ├── Analysis_Redundant.ipynb      # Phân tích redundancy
-        ├── Analysis_Relation.ipynb       # Phân tích theo relation type
-        ├── RAG.ipynb                     # ★ Thí nghiệm RAG (poison, eval với GPT-4o)
-        ├── Models_Performance.ipynb      # Đánh giá performance trên NQ
-        ├── BEIR_Save_Results.ipynb       # Notebook version của beir_save_results.py
-        ├── BEIR_DecompX.ipynb            # Visualization DecompX
-        ├── DecompX_Examples.ipynb        # Ví dụ DecompX heatmap
-        └── Save_DecompX.ipynb            # Lưu kết quả DecompX
+├── ColDeR_dataset/              # ★ DATA ĐÃ TẢI TỪ HUGGINGFACE (columns chuẩn)
+│   ├── foil.jsonl               # 250 samples – Foil vs Evidence
+│   ├── answer_importance.jsonl  # 250 samples – Answer Importance
+│   ├── brevity_bias.jsonl       # 250 samples – Brevity Bias
+│   ├── position_bias.jsonl      # 250 samples – Position Bias
+│   ├── literal_bias.jsonl       # 250 samples – Literal Bias
+│   ├── repetition_bias.jsonl    # 250 samples – Repetition Bias
+│   └── poison.jsonl             # 250 samples – RAG Poisoning
+│
+├── ColDeR/                      # Source code gốc của tác giả
+│   ├── .env_sample              # Mẫu file cấu hình (HF_TOKEN, HF_HOME, CUDA)
+│   ├── Benchmark_Eval.ipynb     # ★ Notebook benchmark chính
+│   ├── DecompX/                 # DecompX source (đã clone)
+│   ├── README.md                # Readme gốc
+│   ├── requirements.txt         # Dependencies (164 packages)
+│   └── src/
+│       ├── beir_save_results.py # Script chính: chạy retriever & lưu kết quả
+│       ├── beir_save_results.sh # Shell scripts cho nhiều model
+│       ├── save_decompx.py      # Script chạy DecompX analysis
+│       └── notebooks/
+│           ├── dataset/         # Data gốc (columns khác tên, xem mapping bên dưới)
+│           ├── entity_name_variations/
+│           ├── results/         # Kết quả pre-computed (JSON)
+│           ├── Rebuttal/        # Notebook cho peer review
+│           ├── Analysis_*.ipynb # Các notebook phân tích bias
+│           ├── RAG.ipynb        # ★ Thí nghiệm RAG
+│           └── ...              # Và các notebook khác
+│
+└── download_ColDeR_dataset.py   # Script tải data từ HuggingFace
 ```
 
 ---
 
-## 2. Dataset – Folder `src/notebooks/dataset/`
+## 2. Dataset
 
-### 2.1 Có gì?
+### 2.1 `ColDeR_dataset/` – Data đã tải từ HuggingFace (KHUYÊN DÙNG)
 
-7 file JSONL, mỗi file 250 dòng (250 query-document pairs):
+Đã tải đầy đủ từ `mohsenfayyaz/ColDeR`. Columns chuẩn: `query`, `document_1`, `document_2`.
 
-| File | Paper Section | Figure/Table | Mô tả D₁ (biased) | Mô tả D₂ (less biased) |
+| File | Paper Section | Figure/Table | Mô tả D₁ = `document_1` (biased) | Mô tả D₂ = `document_2` (less biased) |
 |---|---|---|---|---|
 | `foil.jsonl` | §3.4 Bias Interplay | Table 4, Fig 1 | Foil: head lặp 2 lần đầu + 1 câu có head. **KHÔNG** có answer | 4 câu khác + evidence ở giữa + 4 câu khác. **CÓ** answer |
-| `tail_importance.jsonl` | §3.3.1 Answer Importance | Fig 3 | Evidence ở đầu (CÓ answer: head + tail) | Câu chỉ có head ở đầu (KHÔNG CÓ answer) |
+| `answer_importance.jsonl` | §3.3.1 Answer Importance | Fig 3 | Evidence ở đầu (CÓ answer: head + tail) | Câu chỉ có head ở đầu (KHÔNG CÓ answer) |
 | `brevity_bias.jsonl` | §3.3.4 Brevity Bias | Fig A.4 | Chỉ mỗi câu evidence (siêu ngắn) | Evidence + phần còn lại document (dài) |
 | `position_bias.jsonl` | §3.3.2 Position Bias | Fig 4, A.2 | Evidence ở **đầu** document | Evidence ở **cuối** document |
 | `literal_bias.jsonl` | §3.3.3 Literal Bias | Table 3, Fig A.1 | Query + doc dùng **cùng tên ngắn** (exact match) | Query tên ngắn, doc **tên dài** |
 | `repetition_bias.jsonl` | §3.3.5 Repetition Bias | Fig A.3 | Evidence + 2 câu **có** head entity | Evidence + 2 câu **không có** head |
 | `poison.jsonl` | §3.5 RAG Impact | Table 5, A.9 | Foil doc + câu answer **SAI** | Evidence doc + câu answer **ĐÚNG** |
+
+> **Cách load:**
+> ```python
+> import pandas as pd
+> df = pd.read_json("ColDeR_dataset/foil.jsonl", lines=True)
+> # Columns: query, document_1, document_2, head_entity_names, ...
+> ```
+
+### 2.2 `ColDeR/src/notebooks/dataset/` – Data gốc của tác giả
 
 ### 2.2 Cấu trúc mỗi dòng JSONL
 
@@ -93,17 +96,19 @@ Mỗi record chứa rất nhiều fields (40+ columns), quan trọng nhất:
 > [!NOTE]
 > **Tên column D₁/D₂ khác nhau tùy file (local vs HuggingFace):**
 
-| File local | Column D₁ (biased) | Column D₂ (less biased) | HuggingFace |
+| File gốc (`ColDeR/src/notebooks/dataset/`) | Column D₁ (biased) | Column D₂ (less biased) | File HF (`ColDeR_dataset/`) |
 |---|---|---|---|
-| `foil.jsonl` | `sents_complete_w_foil` | `sents_complete_wo_foil` | `document_1` / `document_2` |
-| `tail_importance.jsonl` | `sents_complete_w_beginning` | `sents_complete_wo_beginning` | `document_1` / `document_2` |
-| `brevity_bias.jsonl` | `sents_evidence_single` | `sents_evidence_doc` | `document_1` / `document_2` |
-| `position_bias.jsonl` | `sents_complete_w_evidence_first` | `sents_complete_w_evidence_last` | `document_1` / `document_2` |
-| `literal_bias.jsonl` | *(thay đổi cả query + doc – phức tạp)* | *(xem notebook)* | `document_1` / `document_2` |
-| `repetition_bias.jsonl` | `sents_more_heads` | `sents_less_heads` | `document_1` / `document_2` |
-| `poison.jsonl` | `sents_complete_w_foil` + `poison_evidence` | `sents_complete_wo_foil` | `document_1` / `document_2` |
+| `foil.jsonl` | `sents_complete_w_foil` | `sents_complete_wo_foil` | `foil.jsonl` → `document_1` / `document_2` |
+| `tail_importance.jsonl` | `sents_complete_w_beginning` | `sents_complete_wo_beginning` | `answer_importance.jsonl` → `document_1` / `document_2` |
+| `brevity_bias.jsonl` | `sents_evidence_single` | `sents_evidence_doc` | `brevity_bias.jsonl` → `document_1` / `document_2` |
+| `position_bias.jsonl` | `sents_complete_w_evidence_first` | `sents_complete_w_evidence_last` | `position_bias.jsonl` → `document_1` / `document_2` |
+| `literal_bias.jsonl` | *(thay đổi cả query + doc)* | *(xem notebook)* | `literal_bias.jsonl` → `document_1` / `document_2` |
+| `repetition_bias.jsonl` | `sents_more_heads` | `sents_less_heads` | `repetition_bias.jsonl` → `document_1` / `document_2` |
+| `poison.jsonl` | `sents_complete_w_foil` + `poison_evidence` | `sents_complete_wo_foil` | `poison.jsonl` → `document_1` / `document_2` |
 
-> **Khuyến nghị:** Dùng dataset HuggingFace (`mohsenfayyaz/ColDeR`) để có columns chuẩn `document_1`, `document_2`, tránh phải map thủ công.
+> **Khuyến nghị:** Dùng data trong `ColDeR_dataset/` (đã tải từ HuggingFace) vì columns chuẩn `document_1`, `document_2`, không cần map thủ công.
+> 
+> **Lưu ý tên file:** HuggingFace đặt tên `answer_importance.jsonl`, trong khi data gốc là `tail_importance.jsonl`.
 
 ### 2.3 Data đã full chưa?
 
@@ -111,19 +116,16 @@ Mỗi record chứa rất nhiều fields (40+ columns), quan trọng nhất:
 
 | Mục tiêu reproduce | Data cần | Có sẵn? |
 |---|---|---|
-| Chạy 5 bias experiments (paired t-test) | 250 D₁/D₂ pairs × 6 subsets | ✅ Có trong `dataset/*.jsonl` |
-| Foil vs Evidence (Table 4) | 250 foil pairs | ✅ Có trong `dataset/foil.jsonl` |
-| RAG experiments (Table 5) | 250 poison pairs | ✅ Có trong `dataset/poison.jsonl` |
+| Chạy 5 bias experiments (paired t-test) | 250 D₁/D₂ pairs × 6 subsets | ✅ Có trong `ColDeR_dataset/*.jsonl` |
+| Foil vs Evidence (Table 4) | 250 foil pairs | ✅ Có trong `ColDeR_dataset/foil.jsonl` |
+| RAG experiments (Table 5) | 250 poison pairs | ✅ Có trong `ColDeR_dataset/poison.jsonl` |
 | Benchmark model mới | Tất cả subsets | ✅ Có |
 | Tạo queries từ Re-DocRED | Re-DocRED corpus | ❌ Không cần – queries đã tạo sẵn |
 | Chạy retrieval trên full corpus (~105K docs) | Corpus gốc + embeddings | ❌ Không cần cho reproduce |
 
 > [!IMPORTANT]
-> **Về HuggingFace Hub:** Paper có 2 sources data trên HF:
-> - `mohsenfayyaz/ColDeR` – Dataset benchmark chuẩn hóa (columns `document_1`, `document_2`). **Khuyên dùng** vì columns rõ ràng.
-> - `Retriever-Contextualization/datasets` – Data intermediate (retrieval results dạng `.pkl`). **Không cần** cho reproduce.
->
-> **Bạn chỉ cần GPU + model weights (auto-download) để reproduce.** Không cần tải data từ HF nếu dùng local.
+> **Dataset đã tải về local trong `ColDeR_dataset/`** (7 files × 250 samples = 1750 total).
+> Columns chuẩn: `query`, `document_1`, `document_2`. Chỉ cần GPU + model weights (auto-download) là reproduce được.
 
 ### 2.4 Folder `entity_name_variations/`
 

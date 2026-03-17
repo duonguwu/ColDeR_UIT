@@ -52,13 +52,13 @@ DecompX được dùng cho **2 mục đích**:
 Queries **nằm ngay trong mỗi file JSONL** ở `src/notebooks/dataset/`:
 
 ```
-src/notebooks/dataset/foil.jsonl              → 250 queries (field "query")
-src/notebooks/dataset/tail_importance.jsonl    → 250 queries (field "query")
-src/notebooks/dataset/brevity_bias.jsonl       → 250 queries (field "query")
-src/notebooks/dataset/position_bias.jsonl      → 250 queries (field "query")
-src/notebooks/dataset/literal_bias.jsonl       → 250 queries (field "query")
-src/notebooks/dataset/repetition_bias.jsonl    → 250 queries (field "query")
-src/notebooks/dataset/poison.jsonl             → 250 queries (field "query")
+ColDeR_dataset/foil.jsonl               → 250 queries (field "query", "document_1", "document_2")
+ColDeR_dataset/answer_importance.jsonl  → 250 queries
+ColDeR_dataset/brevity_bias.jsonl       → 250 queries
+ColDeR_dataset/position_bias.jsonl      → 250 queries
+ColDeR_dataset/literal_bias.jsonl       → 250 queries
+ColDeR_dataset/repetition_bias.jsonl    → 250 queries
+ColDeR_dataset/poison.jsonl             → 250 queries
 ```
 
 Mỗi record trong JSONL đã chứa đầy đủ:
@@ -194,7 +194,7 @@ def get_score(query, document):
 
 # --- BƯỚC 2: Chạy cho từng bias subset ---
 bias_files = {
-    "answer_importance": "tail_importance.jsonl",
+    "answer_importance": "answer_importance.jsonl",
     "brevity_bias": "brevity_bias.jsonl",
     "position_bias": "position_bias.jsonl",
     "literal_bias": "literal_bias.jsonl",
@@ -203,9 +203,8 @@ bias_files = {
 }
 
 for bias_name, filename in bias_files.items():
-    # Load từ HuggingFace (đã chuẩn hóa columns)
-    df = pd.read_json(f"hf://datasets/mohsenfayyaz/ColDeR/test/{filename}", lines=True)
-    # Hoặc load local (cần map columns, xem mục 6)
+    # Load từ local (đã tải về ColDeR_dataset/)
+    df = pd.read_json(f"ColDeR_dataset/{filename}", lines=True)
     
     scores_1, scores_2 = [], []
     for _, row in tqdm(df.iterrows(), total=len(df)):
@@ -289,9 +288,9 @@ df = pd.read_json("src/notebooks/dataset/foil.jsonl", lines=True)
 | Intermediate retrieval results (`.pkl`) | ❌ KHÔNG CÓ | Chỉ cần nếu muốn chạy `Analysis_*.ipynb` gốc |
 | Model weights | ❌ CẦN TẢI | Tự động tải từ HuggingFace khi chạy |
 
-### Kết luận: Bạn KHÔNG cần tải thêm từ HF Hub
+### Kết luận: Data đã tải về `ColDeR_dataset/` – đủ rồi!
 
-Data local + auto-download model weights là đủ. Nếu muốn tiện hơn (columns chuẩn), có thể dùng `pd.read_json("hf://datasets/mohsenfayyaz/ColDeR/test/foil.jsonl", lines=True)` nhưng cần internet.
+Data local (`ColDeR_dataset/`) + auto-download model weights là đủ. Không cần internet khi chạy (trừ lần đầu tải model weights).
 
 ---
 
