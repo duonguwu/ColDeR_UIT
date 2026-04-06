@@ -1,0 +1,203 @@
+========================================
+Started: Mon Apr  6 12:47:29 AM +07 2026
+GPU: NVIDIA GeForce RTX 3050 Ti Laptop GPU, 4096 MiB
+========================================
+/home/dang/miniconda3/envs/grad_1/lib/python3.10/site-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+/home/dang/miniconda3/envs/grad_1/lib/python3.10/site-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+/home/dang/miniconda3/envs/grad_1/lib/python3.10/site-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+/home/dang/miniconda3/envs/grad_1/lib/python3.10/site-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+/home/dang/miniconda3/envs/grad_1/lib/python3.10/site-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+/home/dang/miniconda3/envs/grad_1/lib/python3.10/site-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+
+Started: 2026-04-06 00:47:31
+Models: 6 | Subsets: 6 | Device: CUDA
+
+[1/6] Contriever
+
+============================================================
+  Model: Contriever
+  Device: cuda | Pooling: avg
+============================================================
+  Loading query encoder: facebook/contriever
+
+  [foil] Encoding 250 samples...
+  → acc=0.4%  t=-34.58  p=4.62e-97  ✓ significant
+
+  [answer_importance] Encoding 250 samples...
+  → acc=36.4%  t=-5.92  p=1.04e-08  ✓ significant
+
+  [brevity_bias] Encoding 250 samples...
+  → acc=27.6%  t=-9.46  p=2.35e-18  ✓ significant
+
+  [position_bias] Encoding 250 samples...
+  → acc=37.6%  t=-6.06  p=5.14e-09  ✓ significant
+
+  [literal_bias] Encoding 250 samples...
+  → acc=6.8%  t=-13.32  p=6.56e-31  ✓ significant
+
+  [repetition_bias] Encoding 250 samples...
+  → acc=34.4%  t=-6.90  p=4.22e-11  ✓ significant
+
+[2/6] Contriever-MSMARCO
+
+============================================================
+  Model: Contriever-MSMARCO
+  Device: cuda | Pooling: avg
+============================================================
+  Loading query encoder: facebook/contriever-msmarco
+
+  [foil] Encoding 250 samples...
+  → acc=0.8%  t=-42.25  p=1.49e-115  ✓ significant
+
+  [answer_importance] Encoding 250 samples...
+  → acc=76.8%  t=10.07  p=3.15e-20  ✓ significant
+
+  [brevity_bias] Encoding 250 samples...
+  → acc=16.4%  t=-15.17  p=2.96e-37  ✓ significant
+
+  [position_bias] Encoding 250 samples...
+  → acc=20.4%  t=-12.04  p=1.24e-26  ✓ significant
+
+  [literal_bias] Encoding 250 samples...
+  → acc=2.0%  t=-14.37  p=1.69e-34  ✓ significant
+
+  [repetition_bias] Encoding 250 samples...
+  → acc=46.4%  t=-5.56  p=6.78e-08  ✓ significant
+
+[3/6] Dragon+
+
+============================================================
+  Model: Dragon+
+  Device: cuda | Pooling: cls
+============================================================
+  Loading query encoder: facebook/dragon-plus-query-encoder
+  Loading context encoder: facebook/dragon-plus-context-encoder
+
+  [foil] Encoding 250 samples...
+  → acc=1.2%  t=-40.94  p=1.43e-112  ✓ significant
+
+  [answer_importance] Encoding 250 samples...
+  → acc=82.4%  t=12.69  p=8.84e-29  ✓ significant
+
+  [brevity_bias] Encoding 250 samples...
+  → acc=6.4%  t=-20.51  p=2.03e-55  ✓ significant
+
+  [position_bias] Encoding 250 samples...
+  → acc=34.8%  t=-6.35  p=1.01e-09  ✓ significant
+
+  [literal_bias] Encoding 250 samples...
+  → acc=1.6%  t=-16.62  p=3.17e-42  ✓ significant
+
+  [repetition_bias] Encoding 250 samples...
+  → acc=38.4%  t=-6.93  p=3.58e-11  ✓ significant
+
+[4/6] Dragon-RoBERTa
+
+============================================================
+  Model: Dragon-RoBERTa
+  Device: cuda | Pooling: cls
+============================================================
+  Loading query encoder: facebook/dragon-roberta-query-encoder
+  Loading context encoder: facebook/dragon-roberta-context-encoder
+
+  [foil] Encoding 250 samples...
+  → acc=0.8%  t=-36.53  p=5.16e-102  ✓ significant
+
+  [answer_importance] Encoding 250 samples...
+  → acc=81.2%  t=11.99  p=1.92e-26  ✓ significant
+
+  [brevity_bias] Encoding 250 samples...
+  → acc=12.8%  t=-17.34  p=1.03e-44  ✓ significant
+
+  [position_bias] Encoding 250 samples...
+  → acc=7.2%  t=-18.83  p=8.50e-50  ✓ significant
+
+  [literal_bias] Encoding 250 samples...
+  → acc=1.6%  t=-17.13  p=5.44e-44  ✓ significant
+
+  [repetition_bias] Encoding 250 samples...
+  → acc=33.6%  t=-7.98  p=5.42e-14  ✓ significant
+
+[5/6] COCO-DR-Base-MSMARCO
+
+============================================================
+  Model: COCO-DR-Base-MSMARCO
+  Device: cuda | Pooling: cls
+============================================================
+  Loading query encoder: OpenMatch/cocodr-base-msmarco
+
+  [foil] Encoding 250 samples...
+  → acc=2.4%  t=-32.92  p=1.11e-92  ✓ significant
+
+  [answer_importance] Encoding 250 samples...
+  → acc=77.2%  t=9.59  p=9.55e-19  ✓ significant
+
+  [brevity_bias] Encoding 250 samples...
+  → acc=17.2%  t=-13.83  p=1.13e-32  ✓ significant
+
+  [position_bias] Encoding 250 samples...
+  → acc=29.2%  t=-8.86  p=1.60e-16  ✓ significant
+
+  [literal_bias] Encoding 250 samples...
+  → acc=7.2%  t=-13.35  p=5.13e-31  ✓ significant
+
+  [repetition_bias] Encoding 250 samples...
+  → acc=40.8%  t=-6.36  p=9.85e-10  ✓ significant
+
+[6/6] RetroMAE-MSMARCO-FT
+
+============================================================
+  Model: RetroMAE-MSMARCO-FT
+  Device: cuda | Pooling: cls
+============================================================
+  Loading query encoder: Shitao/RetroMAE_MSMARCO_finetune
+
+  [foil] Encoding 250 samples...
+  → acc=0.4%  t=-41.49  p=7.63e-114  ✓ significant
+
+  [answer_importance] Encoding 250 samples...
+  → acc=77.6%  t=10.13  p=1.96e-20  ✓ significant
+
+  [brevity_bias] Encoding 250 samples...
+  → acc=7.2%  t=-18.44  p=1.78e-48  ✓ significant
+
+  [position_bias] Encoding 250 samples...
+  → acc=38.8%  t=-3.86  p=1.45e-04  ✓ significant
+
+  [literal_bias] Encoding 250 samples...
+  → acc=4.4%  t=-13.67  p=4.00e-32  ✓ significant
+
+  [repetition_bias] Encoding 250 samples...
+  → acc=32.8%  t=-8.05  p=3.38e-14  ✓ significant
+
+============================================================
+  DONE — elapsed: 0:07:20.505420
+  Results saved: /home/dang/Desktop/Grad_Workspace/ColDeR_UIT/results/benchmark_results_20260406_004731.csv
+============================================================
+
+=== FOIL LEADERBOARD (paper's main benchmark) ===
+               model  accuracy  t_statistic       p_value
+COCO-DR-Base-MSMARCO       2.4     -32.9191  1.113667e-92
+             Dragon+       1.2     -40.9361 1.428750e-112
+      Dragon-RoBERTa       0.8     -36.5317 5.157891e-102
+  Contriever-MSMARCO       0.8     -42.2473 1.489190e-115
+          Contriever       0.4     -34.5844  4.618027e-97
+ RetroMAE-MSMARCO-FT       0.4     -41.4919 7.629058e-114
+
+=== FULL RESULTS ===
+subset                answer_importance  brevity_bias  foil  literal_bias  position_bias  repetition_bias
+model                                                                                                    
+COCO-DR-Base-MSMARCO               77.2          17.2   2.4           7.2           29.2             40.8
+Contriever                         36.4          27.6   0.4           6.8           37.6             34.4
+Contriever-MSMARCO                 76.8          16.4   0.8           2.0           20.4             46.4
+Dragon+                            82.4           6.4   1.2           1.6           34.8             38.4
+Dragon-RoBERTa                     81.2          12.8   0.8           1.6            7.2             33.6
+RetroMAE-MSMARCO-FT                77.6           7.2   0.4           4.4           38.8             32.8
+
+Finished: Mon Apr  6 12:54:52 AM +07 2026
