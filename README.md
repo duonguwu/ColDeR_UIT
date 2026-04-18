@@ -20,6 +20,8 @@
 | 1   | 250101084 | Nguyễn Dương      | https://github.com/duonguwu      | 250101084@grad.uit.edu.vn |
 | 2   | 250101080 | Nguyễn Minh Chiến   |      | 250101080@grad.uit.edu.vn |
 | 3   | 250201047 | Nguyễn Hải Đăng   |      | 250201047@grad.uit.edu.vn |
+| 4   | 250101049 | Trần Thảo Nguyên   |      | 250101049@grad.uit.edu.vn |
+
 
 ## Đề tài: Nghiên cứu và Reproduce Paper "Collapse of Dense Retrievers"
 
